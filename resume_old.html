@@ -1,0 +1,1937 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>郑雅婷 · 个人简历</title>
+  <style>
+    :root {
+      --pink: #f4a7b9;
+      --pink-dark: #d4728a;
+      --pink-light: #fde8ee;
+      --pink-mid: #f9c8d4;
+      --sky: #7bb8d4;
+      --sky-dark: #4a90b8;
+      --sky-light: #dceef8;
+      --sky-mid: #b8d8ec;
+      --white: #ffffff;
+      --bg: #f5f0f8;
+      --text: #4a3f4a;
+      --muted: #9a8a9a;
+      --border: #f0d8e8;
+      --card-bg: rgba(255,255,255,0.85);
+      --star: #a8c8e8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* ── 背景装饰星星 ── */
+    body::before {
+      content: '✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦';
+      position: fixed;
+      top: 10px; left: 0; right: 0;
+      text-align: center;
+      font-size: 0.7rem;
+      color: var(--star);
+      letter-spacing: 12px;
+      opacity: 0.5;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      background: linear-gradient(160deg, #b8d8ec 0%, #d4a8c0 50%, #f4c8d8 100%);
+      color: var(--text);
+      padding: 60px 40px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    /* 花瓣装饰圆 */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 360px; height: 360px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.25) 0%, transparent 70%);
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; left: -40px;
+      width: 240px; height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.18) 0%, transparent 70%);
+    }
+    /* 星星装饰 */
+    .hero-stars {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .hero-stars span {
+      position: absolute;
+      color: rgba(255,255,255,0.6);
+      font-size: 1rem;
+      animation: twinkle 3s infinite alternate;
+    }
+    .hero-stars span:nth-child(1) { top: 15%; left: 8%; font-size: 0.8rem; animation-delay: 0s; }
+    .hero-stars span:nth-child(2) { top: 60%; left: 5%; font-size: 1.2rem; animation-delay: 0.5s; }
+    .hero-stars span:nth-child(3) { top: 20%; right: 12%; font-size: 0.7rem; animation-delay: 1s; }
+    .hero-stars span:nth-child(4) { top: 70%; right: 8%; font-size: 1rem; animation-delay: 1.5s; }
+    .hero-stars span:nth-child(5) { top: 40%; left: 50%; font-size: 0.6rem; animation-delay: 0.8s; }
+    @keyframes twinkle {
+      from { opacity: 0.3; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1.2); }
+    }
+
+    .hero-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-avatar {
+      width: 120px; height: 150px;
+      border-radius: 60px;
+      border: 4px solid rgba(255,255,255,0.8);
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 8px 30px rgba(180,120,150,0.3);
+    }
+    .hero-avatar img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+    .hero-info h1 {
+      font-size: 2.4rem;
+      font-weight: 700;
+      letter-spacing: 4px;
+      color: #fff;
+      text-shadow: 0 2px 12px rgba(180,100,130,0.3);
+      margin-bottom: 8px;
+    }
+    .hero-info .tagline {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 18px;
+      letter-spacing: 1px;
+    }
+    .hero-contacts {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .hero-contacts a, .hero-contacts span {
+      color: rgba(255,255,255,0.95);
+      text-decoration: none;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255,255,255,0.2);
+      padding: 4px 12px;
+      border-radius: 20px;
+      backdrop-filter: blur(4px);
+    }
+    .hero-contacts a:hover {
+      background: rgba(255,255,255,0.35);
+      text-decoration: none;
+    }
+
+    /* ── Layout ── */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 44px 20px 100px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── Section ── */
+    .section {
+      margin-bottom: 52px;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--pink-mid);
+      position: relative;
+    }
+    .section-header::after {
+      content: '✦';
+      position: absolute;
+      right: 0;
+      color: var(--pink);
+      font-size: 0.8rem;
+      opacity: 0.6;
+    }
+    .section-icon {
+      width: 32px; height: 32px;
+      background: linear-gradient(135deg, var(--pink), var(--sky));
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: white;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(212,114,138,0.3);
+    }
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--pink-dark);
+      letter-spacing: 2px;
+    }
+
+    /* ── Summary card ── */
+    .summary-card {
+      background: var(--card-bg);
+      border-left: 4px solid var(--pink);
+      border-radius: 16px;
+      padding: 22px 26px;
+      box-shadow: 0 4px 20px rgba(212,114,138,0.1);
+      font-size: 0.95rem;
+      color: var(--text);
+      line-height: 1.9;
+      backdrop-filter: blur(8px);
+    }
+
+    /* ── Timeline ── */
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px; top: 8px;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--pink-mid), var(--sky-mid));
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 28px;
+      opacity: 0;
+      transform: translateX(-20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .timeline-item.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .timeline-dot {
+      position: absolute;
+      left: -24px; top: 8px;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--pink), var(--sky));
+      border: 3px solid var(--white);
+      box-shadow: 0 0 0 2px var(--pink-mid);
+    }
+    .timeline-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 18px 22px;
+      box-shadow: 0 4px 16px rgba(212,114,138,0.08);
+      border: 1px solid var(--border);
+      transition: box-shadow 0.3s, transform 0.3s;
+      backdrop-filter: blur(8px);
+    }
+    .timeline-card:hover {
+      box-shadow: 0 8px 28px rgba(212,114,138,0.18);
+      transform: translateY(-3px);
+    }
+    .timeline-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .timeline-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--pink-dark);
+    }
+    .timeline-date {
+      font-size: 0.78rem;
+      color: var(--sky-dark);
+      background: var(--sky-light);
+      padding: 2px 10px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+    .timeline-org {
+      font-size: 0.88rem;
+      color: var(--sky-dark);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .timeline-desc {
+      font-size: 0.87rem;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+    .timeline-desc ul { padding-left: 16px; }
+    .timeline-desc li { margin-bottom: 4px; }
+    .tag {
+      display: inline-block;
+      background: var(--pink-light);
+      color: var(--pink-dark);
+      font-size: 0.74rem;
+      padding: 2px 10px;
+      border-radius: 20px;
+      margin: 3px 3px 3px 0;
+      font-weight: 500;
+    }
+
+    /* ── Skills ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+    .skill-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 16px 20px;
+      box-shadow: 0 3px 12px rgba(212,114,138,0.08);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+    .skill-label {
+      font-size: 0.85rem;
+      color: var(--pink-dark);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .skill-bar-bg {
+      height: 7px;
+      background: var(--pink-light);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .skill-bar {
+      height: 100%;
+      border-radius: 4px;
+      background: linear-gradient(90deg, var(--pink), var(--sky));
+      width: 0;
+      transition: width 1.2s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    /* ── Awards ── */
+    .awards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .award-item {
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 14px 18px;
+      box-shadow: 0 3px 12px rgba(212,114,138,0.08);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      backdrop-filter: blur(8px);
+    }
+    .award-star { font-size: 1.2rem; }
+    .award-text { font-size: 0.87rem; color: var(--text); }
+    .award-text .award-name { font-weight: 600; color: var(--pink-dark); }
+    .award-text .award-date { color: var(--muted); font-size: 0.78rem; }
+
+    /* ── Publications ── */
+    .pub-list { list-style: none; }
+    .pub-item {
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 12px;
+      box-shadow: 0 3px 12px rgba(212,114,138,0.08);
+      border-left: 3px solid var(--sky);
+      font-size: 0.87rem;
+      line-height: 1.8;
+      backdrop-filter: blur(8px);
+    }
+    .pub-type {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--sky-dark);
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+
+    /* ── AI Chat ── */
+    #chat-btn {
+      position: fixed;
+      bottom: 30px; right: 30px;
+      width: 60px; height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--pink), var(--sky));
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 1.5rem;
+      box-shadow: 0 4px 20px rgba(212,114,138,0.45);
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+      z-index: 1000;
+    }
+    #chat-btn:hover {
+      transform: scale(1.12);
+      box-shadow: 0 6px 28px rgba(212,114,138,0.55);
+    }
+    #chat-panel {
+      position: fixed;
+      bottom: 100px; right: 30px;
+      width: 360px;
+      max-height: 520px;
+      background: rgba(255,248,252,0.95);
+      border-radius: 20px;
+      box-shadow: 0 12px 40px rgba(212,114,138,0.2);
+      display: flex;
+      flex-direction: column;
+      z-index: 999;
+      overflow: hidden;
+      transform: scale(0.8) translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      transform-origin: bottom right;
+      backdrop-filter: blur(12px);
+    }
+    #chat-panel.open {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+      pointer-events: all;
+    }
+    .chat-header {
+      background: linear-gradient(135deg, var(--pink), var(--sky));
+      color: white;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .chat-header-info { display: flex; align-items: center; gap: 10px; }
+    .chat-avatar-sm {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.25);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .chat-header h3 { font-size: 0.95rem; font-weight: 700; }
+    .chat-header p { font-size: 0.75rem; opacity: 0.85; }
+    .chat-close {
+      background: none; border: none; color: white;
+      cursor: pointer; font-size: 1.2rem; opacity: 0.8;
+    }
+    .chat-close:hover { opacity: 1; }
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .msg {
+      max-width: 85%;
+      padding: 10px 14px;
+      border-radius: 16px;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      animation: fadeIn 0.3s ease;
+    }
+    .msg.bot {
+      background: var(--pink-light);
+      color: var(--text);
+      border-bottom-left-radius: 4px;
+      align-self: flex-start;
+    }
+    .msg.user {
+      background: linear-gradient(135deg, var(--pink), var(--sky));
+      color: white;
+      border-bottom-right-radius: 4px;
+      align-self: flex-end;
+    }
+    .msg.loading { opacity: 0.7; }
+    .chat-suggestions {
+      padding: 0 16px 10px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .suggestion-chip {
+      background: var(--pink-light);
+      color: var(--pink-dark);
+      border: 1px solid var(--pink-mid);
+      border-radius: 20px;
+      padding: 5px 12px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+    .suggestion-chip:hover { background: var(--pink-mid); }
+    .chat-input-area {
+      display: flex;
+      gap: 8px;
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+    }
+    .chat-input {
+      flex: 1;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      outline: none;
+      font-family: inherit;
+      background: white;
+      transition: border-color 0.2s;
+    }
+    .chat-input:focus { border-color: var(--pink); }
+    .chat-send {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--pink), var(--sky));
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: opacity 0.2s;
+      flex-shrink: 0;
+    }
+    .chat-send:hover { opacity: 0.85; }
+
+    /* ── API Key Modal ── */
+    #api-modal {
+      position: fixed; inset: 0;
+      background: rgba(180,120,150,0.3);
+      backdrop-filter: blur(4px);
+      z-index: 2000;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    #api-modal.open { opacity: 1; pointer-events: all; }
+    .modal-card {
+      background: rgba(255,248,252,0.97);
+      border-radius: 20px;
+      padding: 32px;
+      width: 400px;
+      max-width: 90vw;
+      box-shadow: 0 20px 60px rgba(212,114,138,0.25);
+    }
+    .modal-card h3 { color: var(--pink-dark); margin-bottom: 8px; font-size: 1.1rem; }
+    .modal-card p { color: var(--muted); font-size: 0.88rem; margin-bottom: 20px; line-height: 1.6; }
+    .modal-input {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+      outline: none;
+      font-family: monospace;
+      background: white;
+    }
+    .modal-input:focus { border-color: var(--pink); }
+    .modal-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--pink), var(--sky));
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      font-weight: 600;
+      transition: opacity 0.2s;
+    }
+    .modal-btn:hover { opacity: 0.88; }
+    .modal-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .hero-inner { flex-direction: column; text-align: center; }
+      .hero-contacts { justify-content: center; }
+      #chat-panel { width: calc(100vw - 20px); right: 10px; bottom: 90px; }
+    }
+  </style>
+
+  <style>
+    /* ══════════════════════════════════════
+       欢迎界面 —— 全新版
+    ══════════════════════════════════════ */
+    #welcome-screen {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(170deg, #b8d8f0 0%, #d8b8d0 45%, #f0d0e0 100%);
+      z-index: 9999;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 48px;
+      transition: opacity 0.9s ease;
+    }
+    #welcome-screen.hiding { opacity: 0; pointer-events: none; }
+    #welcome-screen.hidden { display: none; }
+
+    /* ── 花瓣飘落画布 ── */
+    #petal-canvas {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── 2朵百合花场景 ── */
+    .lily-scene {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+    /* 大朵：左下偏中 */
+    .lily-big {
+      position: absolute;
+      bottom: -30px;
+      left: 50%;
+      transform: translateX(-52%);
+      width: min(520px, 90vw);
+      pointer-events: all;
+      filter: drop-shadow(0 16px 40px rgba(200,120,160,0.25));
+    }
+    /* 小朵：右上角，稍透明 */
+    .lily-small {
+      position: absolute;
+      top: -20px;
+      right: -40px;
+      width: min(300px, 50vw);
+      opacity: 0.7;
+      pointer-events: none;
+      transform: rotate(12deg);
+      filter: drop-shadow(0 8px 20px rgba(180,100,140,0.2));
+    }
+
+    /* ── 花瓣可点击区域 ── */
+    .lily-big .petal-hit {
+      cursor: pointer;
+      transition: filter 0.25s;
+    }
+    .lily-big .petal-hit:hover { filter: brightness(1.12) saturate(1.3); }
+
+    /* ── 顶部个人信息条 ── */
+    .welcome-header {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      padding: 28px 40px 0;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      z-index: 3;
+    }
+    .welcome-photo {
+      width: 64px; height: 80px;
+      border-radius: 32px;
+      overflow: hidden;
+      border: 3px solid rgba(255,255,255,0.8);
+      box-shadow: 0 4px 16px rgba(200,120,160,0.3);
+      flex-shrink: 0;
+    }
+    .welcome-photo img { width:100%;height:100%;object-fit:cover;object-position:center top; }
+    .welcome-name-block h1 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: white;
+      text-shadow: 0 2px 8px rgba(180,80,120,0.4);
+      letter-spacing: 3px;
+      margin-bottom: 3px;
+    }
+    .welcome-name-block p {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.85);
+      letter-spacing: 1px;
+    }
+
+    /* ── 底部说明文字 ── */
+    .welcome-footer {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      pointer-events: none;
+    }
+    .welcome-footer .hint {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.75);
+      letter-spacing: 1px;
+      margin-bottom: 14px;
+    }
+    .enter-btn {
+      pointer-events: all;
+      background: rgba(255,255,255,0.25);
+      backdrop-filter: blur(8px);
+      color: white;
+      border: 1.5px solid rgba(255,255,255,0.6);
+      border-radius: 30px;
+      padding: 10px 32px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .enter-btn:hover { background: rgba(255,255,255,0.4); transform: translateY(-2px); }
+
+    /* ── 花瓣标签浮动提示 ── */
+    .petal-tooltip {
+      position: fixed;
+      background: rgba(255,255,255,0.92);
+      color: #c06080;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 20px;
+      box-shadow: 0 4px 16px rgba(200,120,160,0.2);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s;
+      z-index: 100;
+      white-space: nowrap;
+      transform: translate(-50%, -130%);
+    }
+    .petal-tooltip.show { opacity: 1; }
+
+    /* ══════════════════════════════════════
+       弹出卡片
+    ══════════════════════════════════════ */
+    #card-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(180, 120, 150, 0.3);
+      backdrop-filter: blur(10px);
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    #card-overlay.open { opacity: 1; pointer-events: all; }
+    #card-box {
+      background: rgba(255, 248, 252, 0.97);
+      border-radius: 24px;
+      width: min(680px, 92vw);
+      max-height: 80vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 60px rgba(180,80,140,0.2);
+      transform: scale(0.88) translateY(20px);
+      transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1), opacity 0.4s ease;
+      opacity: 0;
+      position: relative;
+    }
+    #card-overlay.open #card-box {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+    }
+    .card-close-btn {
+      position: sticky;
+      top: 16px;
+      float: right;
+      margin: 16px 16px 0 0;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: var(--pink-light, #fde8ee);
+      color: var(--pink-dark, #d4728a);
+      border: none;
+      cursor: pointer;
+      font-size: 1.1rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s;
+      z-index: 5;
+      flex-shrink: 0;
+    }
+    .card-close-btn:hover { background: var(--pink-mid, #f9c8d4); }
+    #card-content {
+      padding: 24px 32px 32px;
+      clear: both;
+    }
+    /* 卡片内的板块标题 */
+    #card-content .card-section-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--pink-dark, #d4728a);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--pink-mid, #f9c8d4);
+    }
+    /* 卡片内的时间轴继承主样式，但改小内边距 */
+    #card-content .timeline { margin-top: 0; }
+    #card-content .timeline-item { opacity: 1 !important; transform: none !important; }
+  </style>
+</head>
+<body>
+
+<!-- ─── 欢迎界面 ─── -->
+<div id="welcome-screen">
+  <!-- 花瓣飘落画布 -->
+  <canvas id="petal-canvas"></canvas>
+
+  <!-- 花朵场景 -->
+  <div class="lily-scene">
+    <!-- 右上小朵（装饰，不可点击） -->
+    <svg class="lily-small" viewBox="0 0 280 320" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="sp1" cx="40%" cy="75%" r="65%">
+          <stop offset="0%" stop-color="#fff5f8"/>
+          <stop offset="100%" stop-color="#f0b0c8"/>
+        </radialGradient>
+        <radialGradient id="sp2" cx="60%" cy="75%" r="65%">
+          <stop offset="0%" stop-color="#fef8ff"/>
+          <stop offset="100%" stop-color="#e8a8c0"/>
+        </radialGradient>
+      </defs>
+      <!-- 茎 -->
+      <path d="M140 280 Q138 300 135 320" stroke="#98c898" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <!-- 花瓣组（小朵，3瓣，简洁） -->
+      <g transform="translate(140,200)">
+        <!-- 后方花瓣 -->
+        <path d="M0,0 C-25,-30 -35,-80 -10,-120 C10,-80 15,-30 0,0Z" fill="url(#sp2)" opacity="0.7" transform="rotate(-30)"/>
+        <path d="M0,0 C25,-30 35,-80 10,-120 C-10,-80 -15,-30 0,0Z" fill="url(#sp2)" opacity="0.7" transform="rotate(30)"/>
+        <!-- 前方花瓣 -->
+        <path d="M0,0 C-30,-20 -50,-70 -20,-110 C5,-75 10,-25 0,0Z" fill="url(#sp1)" transform="rotate(-60)"/>
+        <path d="M0,0 C30,-20 50,-70 20,-110 C-5,-75 -10,-25 0,0Z" fill="url(#sp1)" transform="rotate(60)"/>
+        <path d="M0,0 C-10,-35 -5,-90 0,-115 C5,-90 10,-35 0,0Z" fill="url(#sp1)"/>
+        <!-- 花蕊 -->
+        <ellipse cx="0" cy="-8" rx="12" ry="15" fill="rgba(255,230,200,0.9)"/>
+        <line x1="0" y1="-15" x2="-8" y2="-45" stroke="#d4a860" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="0" y1="-15" x2="8" y2="-42" stroke="#d4a860" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="0" y1="-15" x2="0" y2="-48" stroke="#d4a860" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="-8" cy="-45" r="3" fill="#c89040"/>
+        <circle cx="8" cy="-42" r="3" fill="#c89040"/>
+        <circle cx="0" cy="-48" r="3" fill="#c89040"/>
+      </g>
+    </svg>
+
+    <!-- 左下大朵（可点击，花瓣代表各板块） -->
+    <svg class="lily-big" viewBox="0 0 520 500" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- 各花瓣渐变：从白到粉，有光泽感 -->
+        <radialGradient id="p_edu" cx="35%" cy="80%" r="75%">
+          <stop offset="0%" stop-color="#fffafc"/>
+          <stop offset="60%" stop-color="#fac8d8"/>
+          <stop offset="100%" stop-color="#e890b0"/>
+        </radialGradient>
+        <radialGradient id="p_work" cx="65%" cy="80%" r="75%">
+          <stop offset="0%" stop-color="#fffbfa"/>
+          <stop offset="60%" stop-color="#fbd0c0"/>
+          <stop offset="100%" stop-color="#e8a080"/>
+        </radialGradient>
+        <radialGradient id="p_res" cx="35%" cy="20%" r="75%">
+          <stop offset="0%" stop-color="#fafaff"/>
+          <stop offset="60%" stop-color="#c8c8f0"/>
+          <stop offset="100%" stop-color="#a090d8"/>
+        </radialGradient>
+        <radialGradient id="p_pub" cx="65%" cy="20%" r="75%">
+          <stop offset="0%" stop-color="#fafffa"/>
+          <stop offset="60%" stop-color="#b8e0c8"/>
+          <stop offset="100%" stop-color="#80c0a0"/>
+        </radialGradient>
+        <radialGradient id="p_intro" cx="20%" cy="50%" r="75%">
+          <stop offset="0%" stop-color="#fffaff"/>
+          <stop offset="60%" stop-color="#e8c0f0"/>
+          <stop offset="100%" stop-color="#c080d8"/>
+        </radialGradient>
+        <radialGradient id="p_award" cx="80%" cy="50%" r="75%">
+          <stop offset="0%" stop-color="#fffefa"/>
+          <stop offset="60%" stop-color="#f8e8a0"/>
+          <stop offset="100%" stop-color="#e0c050"/>
+        </radialGradient>
+        <radialGradient id="p_skill" cx="50%" cy="20%" r="75%">
+          <stop offset="0%" stop-color="#faffff"/>
+          <stop offset="60%" stop-color="#a8d8e8"/>
+          <stop offset="100%" stop-color="#60b0d0"/>
+        </radialGradient>
+        <!-- 花蕊渐变 -->
+        <radialGradient id="stamen_g" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fff8e8"/>
+          <stop offset="100%" stop-color="#f0d890"/>
+        </radialGradient>
+        <!-- 光泽高光 -->
+        <linearGradient id="gloss" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="rgba(255,255,255,0.6)"/>
+          <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+        </linearGradient>
+        <filter id="ps" x="-10%" y="-10%" width="120%" height="120%">
+          <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="rgba(200,100,140,0.2)"/>
+        </filter>
+        <filter id="ps2" x="-5%" y="-5%" width="110%" height="110%">
+          <feDropShadow dx="2" dy="3" stdDeviation="4" flood-color="rgba(180,80,120,0.15)"/>
+        </filter>
+      </defs>
+
+      <!-- 茎 -->
+      <path d="M260 420 Q256 450 252 490" stroke="#90c890" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M260 440 Q290 432 310 418" stroke="#90c890" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M258 460 Q230 455 210 445" stroke="#90c890" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+
+      <!-- 花心：先画后面的花瓣 -->
+
+      <!-- 花瓣1：上 — 教育背景（向上伸展，卷曲感） -->
+      <g class="petal-hit" data-key="edu" filter="url(#ps)">
+        <path d="M260,290
+          C240,250 228,190 242,130
+          C252,105 268,105 278,130
+          C292,190 280,250 260,290Z"
+          fill="url(#p_edu)"/>
+        <!-- 花瓣脉络 -->
+        <path d="M260,290 C255,250 250,200 255,140" stroke="rgba(220,140,170,0.3)" stroke-width="1" fill="none"/>
+        <!-- 卷曲效果 -->
+        <path d="M242,130 C238,118 240,108 248,105 C245,115 246,125 242,130Z" fill="rgba(240,200,215,0.5)"/>
+        <path d="M278,130 C282,118 280,108 272,105 C275,115 274,125 278,130Z" fill="rgba(240,200,215,0.5)"/>
+        <!-- 高光 -->
+        <path d="M260,290 C248,255 240,210 248,155 C252,180 255,230 260,290Z" fill="url(#gloss)" opacity="0.4"/>
+      </g>
+
+      <!-- 花瓣2：右上 — 工作经历 -->
+      <g class="petal-hit" data-key="work" filter="url(#ps)">
+        <path d="M260,290
+          C285,270 330,248 380,248
+          C405,250 412,265 398,278
+          C358,305 305,295 260,290Z"
+          fill="url(#p_work)"/>
+        <path d="M260,290 C300,272 345,262 385,258" stroke="rgba(220,160,130,0.3)" stroke-width="1" fill="none"/>
+        <path d="M380,248 C395,242 408,248 412,258 C402,255 392,252 380,248Z" fill="rgba(240,210,190,0.5)"/>
+        <path d="M260,290 C295,276 335,268 375,264 C350,275 305,285 260,290Z" fill="url(#gloss)" opacity="0.4"/>
+      </g>
+
+      <!-- 花瓣3：右下 — 科研成果 -->
+      <g class="petal-hit" data-key="pub" filter="url(#ps)">
+        <path d="M260,290
+          C275,315 288,365 278,415
+          C273,435 258,438 248,420
+          C234,375 244,320 260,290Z"
+          fill="url(#p_pub)"/>
+        <path d="M260,290 C268,330 270,375 262,410" stroke="rgba(130,190,155,0.3)" stroke-width="1" fill="none"/>
+        <path d="M278,415 C281,432 274,442 264,440 C268,432 272,424 278,415Z" fill="rgba(190,225,205,0.5)"/>
+        <path d="M260,290 C270,325 274,368 268,408 C262,375 258,328 260,290Z" fill="url(#gloss)" opacity="0.4"/>
+      </g>
+
+      <!-- 花瓣4：左下 — 科研经历 -->
+      <g class="petal-hit" data-key="research" filter="url(#ps)">
+        <path d="M260,290
+          C240,310 208,352 200,398
+          C196,418 208,428 222,416
+          C250,390 258,338 260,290Z"
+          fill="url(#p_res)"/>
+        <path d="M260,290 C245,325 220,368 208,400" stroke="rgba(150,140,210,0.3)" stroke-width="1" fill="none"/>
+        <path d="M200,398 C195,416 202,428 214,426 C210,418 205,408 200,398Z" fill="rgba(195,190,230,0.5)"/>
+        <path d="M260,290 C248,320 228,360 214,395 C222,368 240,326 260,290Z" fill="url(#gloss)" opacity="0.4"/>
+      </g>
+
+      <!-- 花瓣5：左 — 个人介绍 -->
+      <g class="petal-hit" data-key="intro" filter="url(#ps)">
+        <path d="M260,290
+          C235,275 188,255 140,252
+          C118,252 110,266 124,278
+          C162,308 215,300 260,290Z"
+          fill="url(#p_intro)"/>
+        <path d="M260,290 C222,275 178,264 144,260" stroke="rgba(190,140,215,0.3)" stroke-width="1" fill="none"/>
+        <path d="M140,252 C124,246 112,252 108,262 C118,260 128,256 140,252Z" fill="rgba(220,190,235,0.5)"/>
+        <path d="M260,290 C228,278 186,268 150,264 C175,272 218,282 260,290Z" fill="url(#gloss)" opacity="0.4"/>
+      </g>
+
+      <!-- 花瓣6：左上 — 荣誉奖励 -->
+      <g class="petal-hit" data-key="award" filter="url(#ps)">
+        <path d="M260,290
+          C242,262 220,215 228,162
+          C232,142 245,138 256,152
+          C272,178 272,238 260,290Z"
+          fill="url(#p_award)"/>
+        <path d="M260,290 C248,258 236,215 235,170" stroke="rgba(210,190,100,0.3)" stroke-width="1" fill="none"/>
+        <path d="M228,162 C225,145 232,136 242,137 C239,148 234,155 228,162Z" fill="rgba(240,225,175,0.5)"/>
+        <path d="M260,290 C250,262 240,222 240,175 C246,210 252,252 260,290Z" fill="url(#gloss)" opacity="0.4"/>
+      </g>
+
+      <!-- 花瓣7：右上偏 — 技能 -->
+      <g class="petal-hit" data-key="skill" filter="url(#ps)">
+        <path d="M260,290
+          C278,262 310,218 348,188
+          C364,176 376,182 372,198
+          C358,236 308,268 260,290Z"
+          fill="url(#p_skill)"/>
+        <path d="M260,290 C292,268 322,235 350,200" stroke="rgba(120,180,210,0.3)" stroke-width="1" fill="none"/>
+        <path d="M348,188 C360,175 374,178 376,190 C368,188 358,188 348,188Z" fill="rgba(185,220,235,0.5)"/>
+        <path d="M260,290 C288,272 315,245 342,208 C325,238 295,268 260,290Z" fill="url(#gloss)" opacity="0.4"/>
+      </g>
+
+      <!-- 花蕊底座 -->
+      <ellipse cx="260" cy="290" rx="38" ry="28" fill="url(#stamen_g)" filter="url(#ps2)"/>
+      <ellipse cx="260" cy="288" rx="24" ry="18" fill="rgba(255,248,220,0.9)"/>
+
+      <!-- 花蕊（雄蕊） -->
+      <g stroke="#c8a040" stroke-width="1.8" stroke-linecap="round">
+        <line x1="260" y1="282" x2="252" y2="255"/><circle cx="252" cy="253" r="4" fill="#d4a840"/>
+        <line x1="260" y1="282" x2="268" y2="256"/><circle cx="268" cy="254" r="3.5" fill="#d4a840"/>
+        <line x1="260" y1="282" x2="260" y2="252"/><circle cx="260" cy="250" r="4" fill="#c89838"/>
+        <line x1="260" y1="282" x2="244" y2="260"/><circle cx="242" cy="258" r="3" fill="#d4a840"/>
+        <line x1="260" y1="282" x2="276" y2="261"/><circle cx="278" cy="259" r="3" fill="#d4a840"/>
+      </g>
+      <!-- 雌蕊 -->
+      <line x1="260" y1="282" x2="260" y2="246" stroke="#a08030" stroke-width="2.5" stroke-linecap="round"/>
+      <ellipse cx="260" cy="244" rx="5" ry="4" fill="#c09030"/>
+
+      <!-- 花瓣标签（SVG text，随花瓣位置） -->
+      <g font-family="PingFang SC,sans-serif" font-size="11" font-weight="700" pointer-events="none">
+        <text x="260" y="168" text-anchor="middle" fill="rgba(180,80,120,0.8)">🎓 教育背景</text>
+        <text x="356" y="275" text-anchor="middle" fill="rgba(180,100,80,0.8)">💼 工作经历</text>
+        <text x="298" y="388" text-anchor="middle" fill="rgba(60,140,90,0.8)">📄 科研成果</text>
+        <text x="216" y="388" text-anchor="middle" fill="rgba(100,80,180,0.8)">🔬 科研经历</text>
+        <text x="158" y="278" text-anchor="middle" fill="rgba(150,60,180,0.8)">✦ 个人介绍</text>
+        <text x="234" y="218" text-anchor="middle" fill="rgba(160,130,20,0.8)">🏆 荣誉奖励</text>
+        <text x="320" y="222" text-anchor="middle" fill="rgba(40,130,170,0.8)">⚡ 技能特长</text>
+      </g>
+    </svg>
+  </div>
+
+  <!-- 顶部个人信息 -->
+  <div class="welcome-header">
+    <div class="welcome-photo">
+      <img src="证件照.jpg" alt="郑雅婷"/>
+    </div>
+    <div class="welcome-name-block">
+      <h1>郑雅婷</h1>
+      <p>公关 / 公共事务实习生 · 北师大公共管理硕士在读</p>
+    </div>
+  </div>
+
+  <!-- 浮动提示 -->
+  <div class="petal-tooltip" id="petal-tip"></div>
+
+  <!-- 底部按钮 -->
+  <div class="welcome-footer">
+    <div class="hint">✦ 点击花瓣，探索我的故事 ✦</div>
+    <button class="enter-btn" onclick="enterResume()">进入完整简历 →</button>
+  </div>
+</div>
+
+<!-- ─── 弹出卡片 ─── -->
+<div id="card-overlay" onclick="closeCard(event)">
+  <div id="card-box">
+    <button class="card-close-btn" onclick="closeCard(null)">✕</button>
+    <div id="card-content"></div>
+  </div>
+</div>
+
+<!-- ─── Hero ─── -->
+<div class="hero">
+  <div class="hero-stars">
+    <span>✦</span><span>★</span><span>✧</span><span>★</span><span>✦</span>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-avatar">
+      <img src="证件照.jpg" alt="郑雅婷证件照" />
+    </div>
+    <div class="hero-info">
+      <h1>郑雅婷</h1>
+      <div class="tagline">公关 / 公共事务实习生 · 北京师范大学公共管理硕士在读</div>
+      <div class="hero-contacts">
+        <span>📱 15721669326</span>
+        <a href="mailto:1244384419@qq.com">📧 1244384419@qq.com</a>
+        <span>📍 可于 2026 年 4 月中旬到岗</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ─── 个人概述 ─── -->
+  <div class="section" id="s-summary">
+    <div class="section-header">
+      <div class="section-icon">✦</div>
+      <div class="section-title">个人概述</div>
+    </div>
+    <div class="summary-card">
+      北京师范大学公共管理硕士在读，拥有研究支持、内容撰写、项目协调及汇报材料制作经验。曾参与企业公共事务与校园传播相关工作，具备较强的信息筛选、逻辑表达与跨团队协作能力。能够在复杂信息中快速完成统策、输出与执行支持。关注企业社会责任与公共议题传播，可于 2026 年 4 月中旬到岗并稳定实习。
+    </div>
+  </div>
+
+  <!-- ─── 教育背景 ─── -->
+  <div class="section" id="s-edu">
+    <div class="section-header">
+      <div class="section-icon">🎓</div>
+      <div class="section-title">教育背景</div>
+    </div>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <div class="timeline-title">行政管理 · 硕士研究生在读</div>
+            <div class="timeline-date">2024.09 — 2027.06</div>
+          </div>
+          <div class="timeline-org">北京师范大学 · 政府管理学院</div>
+          <div class="timeline-desc">
+            核心课程：质性研究方法、定量研究方法、公共管理理论研讨、社会政策分析与实务、公共政策理论研讨、大数据治理与政策、全球治理、数字治理与中国公共政策议程、公共管理研究设计与论文写作<br>
+            <span class="tag">🏅 学业一等奖学金</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <div class="timeline-title">公共事业管理 · 本科（主修）</div>
+            <div class="timeline-date">2020.09 — 2024.06</div>
+          </div>
+          <div class="timeline-org">北京师范大学 · 政府管理学院</div>
+          <div class="timeline-desc">
+            核心课程：一元微积分、多元微积分与线性代数、概率论与数理统计、管理学原理、微观经济学原理、宏观经济学原理、计量经济学、R语言、公共管理学、行政管理思想史、公共政策分析、政治学概论、社会学概论<br>
+            成绩表现：GPA 3.75 / 4.0（保研）<br>
+            <span class="tag">🏅 京师一等奖学金</span>
+            <span class="tag">三好学生</span>
+            <span class="tag">社会工作奖</span>
+            <span class="tag">优秀团员</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <div class="timeline-title">经济学 · 本科（辅修）</div>
+            <div class="timeline-date">2022.09 — 2025.06</div>
+          </div>
+          <div class="timeline-org">北京大学 · 国家发展研究院</div>
+          <div class="timeline-desc">
+            核心课程：经济学原理、财务会计、管理学原理、中级宏观经济学、中国经济专题、中级微观经济学、计量经济学、卫生经济学、产业组织、城市经济学、经济哲学专题、财务报表分析、国际金融、博弈论、教育经济学
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ─── 工作与实习经历 ─── -->
+  <div class="section" id="s-work">
+    <div class="section-header">
+      <div class="section-icon">💼</div>
+      <div class="section-title">工作与实习经历</div>
+    </div>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <div class="timeline-title">中国公共事务部 · 中国产业政策研究</div>
+            <div class="timeline-date">2023.12 — 2024.02</div>
+          </div>
+          <div class="timeline-org">北京市字节跳动网络技术有限公司</div>
+          <div class="timeline-desc">
+            <ul>
+              <li>负责日常跟踪、汇总和梳理国际时事动态和深度分析；完成京沪增值税、个人所得税、企业所得税征收比较报告；完成广告行业文化事业建设费征收现状报告</li>
+              <li>对今日头条、抖音平台的经济、社会民生热点进行摘编并汇总、质检</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <div class="timeline-title">政府管理学院学生第一党支部 · 党支部书记</div>
+            <div class="timeline-date">2025.09 — 至今</div>
+          </div>
+          <div class="timeline-org">北京师范大学政府管理学院</div>
+          <div class="timeline-desc">
+            <ul>
+              <li>主持支部全面工作，牵头制定年度工作计划，组织召开支委会和党员大会，统筹策划主题党日活动</li>
+              <li>获得"京师先锋号"以及全国优秀样板党支部荣誉称号；个人获得"七一"表彰优秀共产党员称号</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <div class="timeline-title">政府管理学院学业发展部学业辅导室 · 部长</div>
+            <div class="timeline-date">2021.09 — 2022.09</div>
+          </div>
+          <div class="timeline-org">北京师范大学政府管理学院</div>
+          <div class="timeline-desc">
+            负责学生学业事务活动策划和举办，如纵横辩论赛、经验分享会、寒暑假线上自习打卡活动、期末复习资料收集等活动，获得学院同学一致好评，个人被评为优秀干事。
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <div class="timeline-title">政府管理学院团委宣传部 · 干事</div>
+            <div class="timeline-date">2020.09 — 2021.09</div>
+          </div>
+          <div class="timeline-org">北京师范大学政府管理学院</div>
+          <div class="timeline-desc">
+            负责"北师政管"公众号的运营，新闻稿撰写、公众号排版与审核工作，工作期间累计制作推送 15+。
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ─── 科研经历 ─── -->
+  <div class="section" id="s-research">
+    <div class="section-header">
+      <div class="section-icon">🔬</div>
+      <div class="section-title">科研经历</div>
+    </div>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <div class="timeline-title">参与北京市"接诉即办"改革与政府回应性研究课题</div>
+            <div class="timeline-date">2025.06 — 至今</div>
+          </div>
+          <div class="timeline-org">参与者</div>
+          <div class="timeline-desc">
+            <ul>
+              <li>构建"领导力—制度—机制"三维分析框架，以北京市 12345 热线与纽约 311 热线为比较案例，系统揭示两种不同的城市治理协作路径，成果已发表于 Journal of Comparative Policy Analysis（见科研成果）</li>
+              <li>撰写工作论文 Pursuing Satisfaction: How Strong Accountability Undermines Substantial Responsiveness in China，探讨强问责对基层政府实质性回应的影响（进行中）</li>
+            </ul>
+            <span class="tag">SSCI 已发表</span>
+            <span class="tag">比较城市治理</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <div class="timeline-title">参与国家社科基金后期资助项目《干部驻村与乡村治理制度化研究》（22FGLB046）</div>
+            <div class="timeline-date">2024.09 — 2025.09</div>
+          </div>
+          <div class="timeline-org">参与者</div>
+          <div class="timeline-desc">
+            前往云南、湖南、甘肃等地开展田野调研，参与基层治理创新、干部驻村治理效能提升的相关研究，负责研究资料收集、整理和成果撰写等工作。
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <div class="timeline-title">主持北京师范大学政府管理学院学工课题</div>
+            <div class="timeline-date">2021.10 — 2022.10</div>
+          </div>
+          <div class="timeline-org">主持者</div>
+          <div class="timeline-desc">
+            调查本校辅修群体学习投入情况，运用 SPSS 进行数据分析，完成研究报告《学习动机视角下高校辅修生学习投入情况的实证研究——以北京师范大学为例》，获院级第一优秀结项。
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <div class="timeline-title">参与国家级项目《我国颠覆性技术政策特征及优化研究》</div>
+            <div class="timeline-date">2021.06 — 2022.06</div>
+          </div>
+          <div class="timeline-org">核心参与者</div>
+          <div class="timeline-desc">
+            运用 Nvivo 对颠覆性技术政策进行文本量化分析，参与论文撰写；合作论文《基于 PMC 指数模型的中国人工智能政策量化评价》被 2021 年中国公共管理学术年会录用并口头宣讲（见科研成果）。
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ─── 科研成果 ─── -->
+  <div class="section" id="s-pub">
+    <div class="section-header">
+      <div class="section-icon">📄</div>
+      <div class="section-title">科研成果</div>
+    </div>
+    <ul class="pub-list">
+      <li class="pub-item">
+        <div class="pub-type">已发表论文 · SSCI</div>
+        Yan, Y., Zheng, Y., &amp; Meng, T. (2025). Vertical and Horizontal Modes of Collaboration in Urban Governance: A Comparative Analysis of Citizen Service Hotline in Beijing and New York City. <em>Journal of Comparative Policy Analysis: Research and Practice.</em> (SSCI)
+      </li>
+      <li class="pub-item">
+        <div class="pub-type">会议论文</div>
+        Liu, L., Zheng, Y., &amp; Yan, Y. (2025). Building Digital State: Data Control and Bureaucratic Fragmentation in China. Paper presented at the Public Management Research Conference 2025. 首尔国立大学，韩国。
+      </li>
+      <li class="pub-item">
+        <div class="pub-type">会议论文</div>
+        Zheng, Y., &amp; Xiang, N 等. (2021). 基于 PMC 指数模型的中国人工智能政策量化评价. 在 2021 年中国公共管理学术年会暨第七届公共管理青年学者论坛上口头宣讲. 北京师范大学（珠海校区），广东省珠海市。
+      </li>
+      <li class="pub-item">
+        <div class="pub-type">正在进行 · Revise &amp; Resubmit</div>
+        Liu, L., Zheng, Y., &amp; Yan, Y. Data-Driven Centralization and Local Adaptation in China: Evidence from the Targeted Poverty Alleviation Program. <em>(revise &amp; resubmit)</em>
+      </li>
+      <li class="pub-item">
+        <div class="pub-type">正在进行 · Under Review</div>
+        Yan, Y., Zheng, Y., &amp; Liu, L. Pursuing Satisfaction: How Strong Accountability Undermines Substantial Responsiveness in China. <em>(under review)</em>
+      </li>
+      <li class="pub-item">
+        <div class="pub-type">学位论文 · 本科</div>
+        郑雅婷. (2024). 动态话语视角下社会组织何以构建政策共识？——基于地方生态保护政策案例的 QCA 研究. 本科毕业论文，北京师范大学.
+      </li>
+      <li class="pub-item">
+        <div class="pub-type">学位论文 · 硕士（进行中）</div>
+        郑雅婷. (进行中). 问责制如何塑造基层政府回应性？——来自北京市接诉即办改革的证据. 硕士毕业论文开题，北京师范大学.
+      </li>
+    </ul>
+  </div>
+
+  <!-- ─── 社会实践 ─── -->
+  <div class="section" id="s-social">
+    <div class="section-header">
+      <div class="section-icon">🌐</div>
+      <div class="section-title">社会实践</div>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <div class="timeline-title">参与北京师范大学"深耕厚植"暑期社会实践</div>
+            <div class="timeline-date">2025.07</div>
+          </div>
+          <div class="timeline-org">参与者</div>
+          <div class="timeline-desc">
+            以《农村集体经济"三资"监管研究》为主题开展田野实践，负责实地访谈、报告撰写等工作，获<strong>校级三等结项</strong>。
+          </div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <div class="timeline-title">参与北京师范大学暑期社会实践</div>
+            <div class="timeline-date">2022.07 — 2022.08</div>
+          </div>
+          <div class="timeline-org">参与者</div>
+          <div class="timeline-desc">
+            调研山西省曲沃县晋国博物馆的发展现状，制作公众号推送宣传，负责数据分析，提出建议，获<strong>校级二等结项</strong>。
+          </div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <div class="timeline-title">参与北京师范大学暑期社会实践</div>
+            <div class="timeline-date">2021.05 — 2021.07</div>
+          </div>
+          <div class="timeline-org">志愿者</div>
+          <div class="timeline-desc">
+            参与"云集紫城"支教队，为赤峰市乌丹三中的初中生讲授思政课，获得<strong>校级二等结项</strong>。
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── 荣誉奖励 ─── -->
+  <div class="section" id="s-awards">
+    <div class="section-header">
+      <div class="section-icon">🏆</div>
+      <div class="section-title">荣誉奖励</div>
+    </div>
+    <div class="awards-grid">
+      <div class="award-item">
+        <div class="award-star">⭐</div>
+        <div class="award-text">
+          <div class="award-name">北京师范大学学业一等奖学金（校级）</div>
+          <div class="award-date">2025-10</div>
+        </div>
+      </div>
+      <div class="award-item">
+        <div class="award-star">⭐</div>
+        <div class="award-text">
+          <div class="award-name">北京师范大学京师二等奖学金（校级）</div>
+          <div class="award-date">2023-10</div>
+        </div>
+      </div>
+      <div class="award-item">
+        <div class="award-star">⭐</div>
+        <div class="award-text">
+          <div class="award-name">北京师范大学京师一等奖学金（校级）</div>
+          <div class="award-date">2022-10 / 2021-10</div>
+        </div>
+      </div>
+      <div class="award-item">
+        <div class="award-star">🎖️</div>
+        <div class="award-text">
+          <div class="award-name">政府管理学院优秀共产党员（院级）</div>
+          <div class="award-date">2025-10</div>
+        </div>
+      </div>
+      <div class="award-item">
+        <div class="award-star">🎖️</div>
+        <div class="award-text">
+          <div class="award-name">北京师范大学"三好学生" / 优秀团员 / 社会工作奖（校级）</div>
+          <div class="award-date">2022-12 / 2021-12</div>
+        </div>
+      </div>
+      <div class="award-item">
+        <div class="award-star">🥇</div>
+        <div class="award-text">
+          <div class="award-name">全国MPA教指委 · 第九届中国研究生公共管理案例大赛优秀奖</div>
+          <div class="award-date">2025-04</div>
+          <div style="font-size:0.78rem;color:var(--muted);margin-top:3px;">获奖报告：《以生活画卷绘产业未来：集体行动理论下农民何以执笔自书共富华章——以陕西省礼泉县袁家村为例》</div>
+        </div>
+      </div>
+      <div class="award-item">
+        <div class="award-star">🥇</div>
+        <div class="award-text">
+          <div class="award-name">中国人民大学 · 第七届"求是杯"公共管理案例大赛优胜奖</div>
+          <div class="award-date">2023-06</div>
+          <div style="font-size:0.78rem;color:var(--muted);margin-top:3px;">获奖报告：《"金溪"何夕，"共富"春天里：由各不相谋到价值共创的区域共富何以可行？——以金溪五村党建联建为例》</div>
+        </div>
+      </div>
+      <div class="award-item">
+        <div class="award-star">🥉</div>
+        <div class="award-text">
+          <div class="award-name">"青创北京"2023年"挑战杯""青学二十大"红色专项赛市级三等奖</div>
+          <div class="award-date">2023-04</div>
+          <div style="font-size:0.78rem;color:var(--muted);margin-top:3px;">获奖报告：《重走翼城红色路 四史教育谱新篇——基于山西省翼城县红色文化的调查》</div>
+        </div>
+      </div>
+      <div class="award-item">
+        <div class="award-star">🏅</div>
+        <div class="award-text">
+          <div class="award-name">北京大学 · 2023中国青年政治人论坛优秀学术作品</div>
+          <div class="award-date">2023-04</div>
+          <div style="font-size:0.78rem;color:var(--muted);margin-top:3px;">获奖作品：《"垃圾围城"：山西省泽州县垃圾分类政策缘何失效？——基于修正后"模糊—冲突"模型的分析》</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── 技能 ─── -->
+  <div class="section" id="s-skills">
+    <div class="section-header">
+      <div class="section-icon">⚡</div>
+      <div class="section-title">技能</div>
+    </div>
+    <div class="skills-grid" id="skills-grid">
+      <div class="skill-card">
+        <div class="skill-label">英语（CET-6 · 517）</div>
+        <div class="skill-bar-bg"><div class="skill-bar" data-width="88"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-label">SPSS · 数据分析</div>
+        <div class="skill-bar-bg"><div class="skill-bar" data-width="85"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-label">Stata · 计量分析</div>
+        <div class="skill-bar-bg"><div class="skill-bar" data-width="80"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-label">Nvivo · 质性分析</div>
+        <div class="skill-bar-bg"><div class="skill-bar" data-width="82"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-label">Excel / PPT / Word</div>
+        <div class="skill-bar-bg"><div class="skill-bar" data-width="92"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-label">内容传播 · 公众号运营</div>
+        <div class="skill-bar-bg"><div class="skill-bar" data-width="90"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-label">设计剪辑（秀米 · 剪映）</div>
+        <div class="skill-bar-bg"><div class="skill-bar" data-width="75"></div></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ─── AI 对话按钮 ─── -->
+<button id="chat-btn" title="与 AI 聊聊郑雅婷" onclick="toggleChat()">💬</button>
+
+<!-- ─── AI 对话面板 ─── -->
+<div id="chat-panel">
+  <div class="chat-header">
+    <div class="chat-header-info">
+      <div class="chat-avatar-sm">🤖</div>
+      <div>
+        <h3>智能简历助手</h3>
+        <p>向 AI 了解关于郑雅婷的一切</p>
+      </div>
+    </div>
+    <button class="chat-close" onclick="toggleChat()">✕</button>
+  </div>
+  <div class="chat-messages" id="chat-messages">
+    <div class="msg bot">你好！我是郑雅婷的 AI 简历助手 👋 你可以问我关于她的教育背景、科研经历、实习经历、技能等任何问题！</div>
+  </div>
+  <div class="chat-suggestions" id="suggestions">
+    <div class="suggestion-chip" onclick="sendSuggestion(this)">她有哪些科研成果？</div>
+    <div class="suggestion-chip" onclick="sendSuggestion(this)">她的实习经历？</div>
+    <div class="suggestion-chip" onclick="sendSuggestion(this)">她擅长什么技能？</div>
+    <div class="suggestion-chip" onclick="sendSuggestion(this)">她获得过哪些奖项？</div>
+  </div>
+  <div class="chat-input-area">
+    <input class="chat-input" id="chat-input" placeholder="输入你的问题…" onkeydown="if(event.key==='Enter')sendMessage()" />
+    <button class="chat-send" onclick="sendMessage()">➤</button>
+  </div>
+</div>
+
+<!-- ─── API Key Modal ─── -->
+<div id="api-modal">
+  <div class="modal-card">
+    <h3>🔑 输入 Claude API Key</h3>
+    <p>AI 对话功能需要 Anthropic Claude API Key。Key 仅保存在本地浏览器中，不会上传至任何服务器。</p>
+    <input class="modal-input" id="api-key-input" type="password" placeholder="sk-ant-..." />
+    <button class="modal-btn" onclick="saveApiKey()">确认并开始对话</button>
+    <p class="modal-note">没有 API Key？可前往 <a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a> 获取</p>
+  </div>
+</div>
+
+<script>
+// ─── Resume data for AI context ───
+const RESUME_CONTEXT = `
+你是郑雅婷的 AI 简历助手。以下是郑雅婷的完整简历信息，请根据这些信息回答用户的问题。回答要简洁、专业、友好，使用中文。
+
+【基本信息】
+姓名：郑雅婷
+求职意向：公关/公共事务实习生
+手机：15721669326
+邮箱：1244384419@qq.com
+可于 2026 年 4 月中旬到岗
+
+【个人概述】
+北京师范大学公共管理硕士在读，拥有研究支持、内容撰写、项目协调及汇报材料制作经验。曾参与企业公共事务与校园传播相关工作，具备较强的信息筛选、逻辑表达与跨团队协作能力。能够在复杂信息中快速完成统策、输出与执行支持。关注企业社会责任与公共议题传播。
+
+【教育背景】
+1. 北京师范大学 政府管理学院 行政管理 硕士研究生在读（2024.09-2027.06）
+   - 学业一等奖学金
+   - 核心课程：质性研究方法、定量研究方法、公共管理理论研讨等
+2. 北京师范大学 政府管理学院 公共事务管理 本科主修（2020.09-2024.06）
+   - GPA 3.75/4.0，学业一等奖学金，三好学生
+3. 北京大学 国家发展研究院 经济学 本科辅修（2022.09-2025.06）
+
+【工作与实习经历】
+1. 北京市节藤网络技术有限公司 中国公共事务研究员（2023.12-2024.02）
+   - 负责日常舆论汇总、国际财政和媒体分析，完成多份行业分析报告
+2. 北京师范大学政府管理学院 党支部书记（2025.09-至今）
+   - 主持支部全面工作，荣获"党师先锋手"和"全院优秀党支部书记"称号
+3. 北京师范大学政府管理学院 学业督导部部长（2021.09-2022.09）
+4. 北京师范大学政府管理学院 宣传部干事（2020.09-2021.09）
+   - 负责"北师政学"公众号运营，制作推送逾15条
+
+【科研经历】
+1. 北京市"接诉即办"改革与政府回应性研究（2025.06-至今）
+2. 国家社科基金项目《干部驻村与乡村治理制度化研究》（2024.09-2025.09）
+3. 主持北京师范大学政府管理学院学工课题（2021.10-2022.10）
+4. 参与国家级项目《我国颠覆性技术政策特征及优化研究》（2021.06-2022.06）
+
+【科研成果（论文）】
+1. 已发表SSCI：Yan, Zheng, Meng (2025). Vertical and Horizontal Modes of Collaboration in Urban Governance. Journal of Comparative Policy Analysis.
+2. 会议论文：Building Digital State: Data Control and Bureaucratic Fragmentation in China (PMRC 2025, 首尔)
+3. Under review：Pursuing Satisfaction: How Strong Accountability Undermines Substantial Responsiveness in China
+4. Revise & Resubmit：Data-Driven Centralization and Local Adaptation in China
+5. 本科毕业论文：动态语境视角下社会组织何以构建政策共识——基于地方生态保护政策案例的QCA研究
+6. 硕士论文（进行中）：问责制如何塑造基层政府回应性
+
+【荣誉奖励】
+- 第九届中国研究生公共管理案例大赛优秀奖（2025）
+- 中国人民大学公共管理"求是杯"案例大赛优胜奖（2023）
+- "育创论坛"科技作品竞赛三等奖（2023）
+- 北京师范大学学业一等、二等奖学金多次
+- 政府管理学院优秀共产党员、三好学生、优秀团员等
+
+【技能】
+- 英语：CET-6，517分
+- 数据分析：SPSS、Nvivo（质性分析）
+- 内容撰写、新闻稿写作
+- 项目协调、活动策划
+- 政策研究、文本量化分析
+`;
+
+// ─── Chat state ───
+let chatOpen = false;
+let apiKey = localStorage.getItem('claude_api_key') || '';
+let messages = [];
+
+function toggleChat() {
+  chatOpen = !chatOpen;
+  document.getElementById('chat-panel').classList.toggle('open', chatOpen);
+}
+
+function showApiModal() {
+  document.getElementById('api-modal').classList.add('open');
+}
+
+function saveApiKey() {
+  const key = document.getElementById('api-key-input').value.trim();
+  if (!key.startsWith('sk-ant-')) {
+    alert('请输入有效的 Claude API Key（以 sk-ant- 开头）');
+    return;
+  }
+  apiKey = key;
+  localStorage.setItem('claude_api_key', key);
+  document.getElementById('api-modal').classList.remove('open');
+  // Retry the pending message
+  if (pendingMessage) {
+    callClaude(pendingMessage);
+    pendingMessage = null;
+  }
+}
+
+let pendingMessage = null;
+
+function sendSuggestion(el) {
+  const text = el.textContent;
+  document.getElementById('suggestions').style.display = 'none';
+  appendMessage('user', text);
+  handleSend(text);
+}
+
+function sendMessage() {
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+  document.getElementById('suggestions').style.display = 'none';
+  appendMessage('user', text);
+  handleSend(text);
+}
+
+function handleSend(text) {
+  if (!apiKey) {
+    pendingMessage = text;
+    showApiModal();
+    return;
+  }
+  callClaude(text);
+}
+
+function appendMessage(role, text) {
+  const el = document.createElement('div');
+  el.className = `msg ${role}`;
+  el.textContent = text;
+  const container = document.getElementById('chat-messages');
+  container.appendChild(el);
+  container.scrollTop = container.scrollHeight;
+  messages.push({ role: role === 'bot' ? 'assistant' : 'user', content: text });
+  return el;
+}
+
+function appendLoading() {
+  const el = document.createElement('div');
+  el.className = 'msg bot loading';
+  el.textContent = '正在思考…';
+  const container = document.getElementById('chat-messages');
+  container.appendChild(el);
+  container.scrollTop = container.scrollHeight;
+  return el;
+}
+
+async function callClaude(userText) {
+  const loader = appendLoading();
+
+  const body = {
+    model: 'claude-haiku-4-5-20251001',
+    max_tokens: 512,
+    system: RESUME_CONTEXT,
+    messages: [
+      ...messages.slice(-8).filter(m => m.role === 'user' || m.role === 'assistant'),
+      { role: 'user', content: userText }
+    ]
+  };
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': apiKey,
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-calls': 'true'
+      },
+      body: JSON.stringify(body)
+    });
+
+    if (!res.ok) {
+      const err = await res.json();
+      loader.textContent = `错误：${err.error?.message || res.statusText}`;
+      loader.classList.remove('loading');
+      if (res.status === 401) {
+        apiKey = '';
+        localStorage.removeItem('claude_api_key');
+      }
+      return;
+    }
+
+    const data = await res.json();
+    const reply = data.content?.[0]?.text || '抱歉，暂时无法回答。';
+    loader.textContent = reply;
+    loader.classList.remove('loading');
+    messages.push({ role: 'assistant', content: reply });
+  } catch (e) {
+    loader.textContent = '网络错误，请检查连接后重试。';
+    loader.classList.remove('loading');
+  }
+}
+
+// ══════════════════════════════════════
+// 欢迎界面逻辑
+// ══════════════════════════════════════
+
+// ── 花瓣飘落动画 ──
+(function initPetals() {
+  const canvas = document.getElementById('petal-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let W, H, petals = [];
+
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const colors = [
+    'rgba(244,180,200,0.7)',
+    'rgba(255,210,225,0.6)',
+    'rgba(220,170,210,0.6)',
+    'rgba(200,200,240,0.55)',
+    'rgba(180,220,240,0.5)',
+    'rgba(255,230,240,0.65)',
+  ];
+
+  function createPetal() {
+    return {
+      x: Math.random() * W,
+      y: -20,
+      size: 6 + Math.random() * 10,
+      speedY: 0.8 + Math.random() * 1.2,
+      speedX: -0.5 + Math.random() * 1,
+      rot: Math.random() * Math.PI * 2,
+      rotSpeed: (Math.random() - 0.5) * 0.04,
+      swing: Math.random() * 2,
+      swingOffset: Math.random() * Math.PI * 2,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      opacity: 0.5 + Math.random() * 0.5,
+      tick: 0,
+    };
+  }
+
+  for (let i = 0; i < 30; i++) {
+    const p = createPetal();
+    p.y = Math.random() * H;
+    petals.push(p);
+  }
+
+  function drawPetal(p) {
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.rot);
+    ctx.globalAlpha = p.opacity;
+    ctx.beginPath();
+    // 椭圆花瓣形状
+    ctx.ellipse(0, 0, p.size * 0.5, p.size, 0, 0, Math.PI * 2);
+    ctx.fillStyle = p.color;
+    ctx.fill();
+    // 高光
+    ctx.beginPath();
+    ctx.ellipse(-p.size * 0.1, -p.size * 0.3, p.size * 0.15, p.size * 0.35, -0.3, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255,255,255,0.35)';
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function animate() {
+    if (document.getElementById('welcome-screen').classList.contains('hidden')) return;
+    ctx.clearRect(0, 0, W, H);
+    petals.forEach((p, i) => {
+      p.tick++;
+      p.y += p.speedY;
+      p.x += p.speedX + Math.sin(p.tick * 0.03 + p.swingOffset) * p.swing * 0.3;
+      p.rot += p.rotSpeed;
+      if (p.y > H + 20) petals[i] = createPetal();
+      drawPetal(p);
+    });
+    requestAnimationFrame(animate);
+  }
+  animate();
+
+  // 每隔一段时间补充新花瓣
+  setInterval(() => {
+    if (petals.length < 45) petals.push(createPetal());
+  }, 800);
+})();
+
+// ── 花瓣点击内容数据 ──
+const PETAL_DATA = {
+  intro: {
+    icon: '✦', title: '个人介绍',
+    html: `<div class="summary-card">
+      北京师范大学公共管理硕士在读，拥有研究支持、内容撰写、项目协调及汇报材料制作经验。曾参与企业公共事务与校园传播相关工作，具备较强的信息筛选、逻辑表达与跨团队协作能力。能够在复杂信息中快速完成统策、输出与执行支持。关注企业社会责任与公共议题传播，可于 2026 年 4 月中旬到岗并稳定实习。
+    </div>`
+  },
+  edu: { icon: '🎓', title: '教育背景', sectionId: 's-edu' },
+  work: { icon: '💼', title: '工作与实习经历', sectionId: 's-work' },
+  research: { icon: '🔬', title: '科研经历', sectionId: 's-research' },
+  pub: { icon: '📄', title: '科研成果', sectionId: 's-pub' },
+  award: { icon: '🏆', title: '荣誉奖励', sectionId: 's-awards' },
+  skill: { icon: '⚡', title: '技能特长', sectionId: 's-skills' },
+};
+
+// ── 弹出卡片 ──
+function openCard(key) {
+  const data = PETAL_DATA[key];
+  if (!data) return;
+  const overlay = document.getElementById('card-overlay');
+  const content = document.getElementById('card-content');
+
+  let html = `<div class="card-section-title">${data.icon} ${data.title}</div>`;
+  if (data.html) {
+    html += data.html;
+  } else if (data.sectionId) {
+    const section = document.getElementById(data.sectionId);
+    if (section) {
+      // 克隆该板块内容（去掉 section-header 图标部分，直接取内部）
+      const clone = section.cloneNode(true);
+      const header = clone.querySelector('.section-header');
+      if (header) header.remove();
+      html += clone.innerHTML;
+    }
+  }
+  content.innerHTML = html;
+  // 强制 timeline-item visible
+  content.querySelectorAll('.timeline-item').forEach(el => el.classList.add('visible'));
+  overlay.classList.add('open');
+}
+
+function closeCard(e) {
+  if (e && e.target !== document.getElementById('card-overlay')) return;
+  document.getElementById('card-overlay').classList.remove('open');
+}
+
+// ── 花瓣点击绑定 ──
+document.querySelectorAll('.petal-hit').forEach(el => {
+  const key = el.dataset.key;
+  el.style.cursor = 'pointer';
+  el.addEventListener('click', () => openCard(key));
+
+  // tooltip
+  const tip = document.getElementById('petal-tip');
+  el.addEventListener('mouseenter', (e) => {
+    const d = PETAL_DATA[key];
+    if (!d) return;
+    tip.textContent = d.icon + ' ' + d.title;
+    tip.classList.add('show');
+  });
+  el.addEventListener('mousemove', (e) => {
+    tip.style.left = e.clientX + 'px';
+    tip.style.top = e.clientY + 'px';
+  });
+  el.addEventListener('mouseleave', () => tip.classList.remove('show'));
+});
+
+// ── 进入完整简历 ──
+function enterResume() {
+  const ws = document.getElementById('welcome-screen');
+  ws.classList.add('hiding');
+  setTimeout(() => ws.classList.add('hidden'), 900);
+}
+
+// ── Scroll animations ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      // Animate skill bars
+      entry.target.querySelectorAll('.skill-bar').forEach(bar => {
+        bar.style.width = bar.dataset.width + '%';
+      });
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.section').forEach(el => observer.observe(el));
+
+// Timeline items staggered
+const timelineObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => {
+        entry.target.classList.add('visible');
+      }, i * 100);
+    }
+  });
+}, { threshold: 0.05 });
+
+document.querySelectorAll('.timeline-item').forEach(el => timelineObserver.observe(el));
+</script>
+
+</body>
+</html>

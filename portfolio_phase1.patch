@@ -1,0 +1,420 @@
+--- portfolio.html
++++ portfolio.html
+@@ -231,162 +231,213 @@
+ 
+ /* ── PHASE 1: 7-CARD GRID — 桌面陈列式 ── */
+ #phase-conventional {
+   background: var(--cream);
+   background-image:
+     /* 横线格 */
+     repeating-linear-gradient(
+       to bottom,
+       transparent 0px, transparent 31px,
+       rgba(180,160,130,0.18) 31px, rgba(180,160,130,0.18) 32px
+     ),
+     var(--texture);
+ }
+ .phase-eyebrow {
+   font-family: var(--hand); font-size: 15px;
+   color: var(--blush); margin-bottom: 6px;
+   text-align: center; letter-spacing: 0.04em;
+ }
+ .phase-question {
+   font-family: var(--hand);
+   font-size: clamp(28px, 4vw, 46px);
+   font-weight: 600; color: var(--brown);
+   text-align: center; margin-bottom: 56px;
+   line-height: 1.2;
+ }
+ 
+-/* 卡片网格 — 像散放在桌上的卡片 */
+-.cards-grid {
+-  display: flex; flex-wrap: wrap; gap: 18px;
+-  justify-content: center; max-width: 980px;
+-  margin-bottom: 52px;
+-}
+-/* 每张卡片略微随机倾斜 */
+-.card:nth-child(1) { --tilt: -1.5deg; }
+-.card:nth-child(2) { --tilt:  0.8deg; }
+-.card:nth-child(3) { --tilt: -0.6deg; }
+-.card:nth-child(4) { --tilt:  1.2deg; }
+-.card:nth-child(5) { --tilt: -1.0deg; }
+-.card:nth-child(6) { --tilt:  0.5deg; }
+-.card:nth-child(7) { --tilt: -0.9deg; }
+-
+-.card {
+-  width: var(--card-w); height: var(--card-h);
+-  perspective: 1000px; cursor: pointer; flex-shrink: 0;
+-  transform: rotate(var(--tilt));
+-  transition: transform 0.25s ease, filter 0.25s;
+-  filter: drop-shadow(2px 4px 8px var(--shadow));
+-}
+-.card:hover {
+-  transform: rotate(0deg) translateY(-6px) scale(1.03);
+-  filter: drop-shadow(3px 8px 16px rgba(80,50,20,0.22));
+-  z-index: 10;
+-}
+-.card.flipped {
+-  transform: rotate(0deg);
+-}
+-.card-inner {
+-  width: 100%; height: 100%;
+-  position: relative; transform-style: preserve-3d;
+-  transition: transform 0.6s cubic-bezier(.4,0,.2,1);
+-}
+-.card.flipped .card-inner { transform: rotateY(180deg); }
+-.card-face {
+-  position: absolute; inset: 0;
+-  backface-visibility: hidden;
+-  border-radius: 4px 4px 2px 2px;
+-  display: flex; flex-direction: column;
+-  justify-content: flex-end; padding: 20px;
+-  overflow: hidden;
+-}
+-
+-/* 卡片正面 — 牛皮纸封面风格，每张不同色 */
+-.card-front {
+-  border-bottom: 4px solid rgba(0,0,0,0.15);
+-  position: relative;
+-}
+-/* 每张卡片一种颜色 */
+-.card:nth-child(1) .card-front { background: #5c4033; }
+-.card:nth-child(2) .card-front { background: #3d5c40; }
+-.card:nth-child(3) .card-front { background: #3d4a5c; }
+-.card:nth-child(4) .card-front { background: #5c4a30; }
+-.card:nth-child(5) .card-front { background: #5c3d42; }
+-.card:nth-child(6) .card-front { background: #4a4a38; }
+-.card:nth-child(7) .card-front { background: #3d4e52; }
+-
+-/* 书脊线装饰 */
+-.card-front::before {
+-  content: '';
+-  position: absolute; top: 0; left: 0; bottom: 0; width: 8px;
+-  background: rgba(0,0,0,0.15);
+-}
+-/* 纸张纹理叠加 */
+-.card-front::after {
+-  content: '';
+-  position: absolute; inset: 0;
+-  background: var(--texture);
+-  opacity: 0.4; border-radius: inherit;
+-}
+-
+-.card-front-num {
+-  position: absolute; top: 14px; right: 16px;
+-  font-family: var(--hand); font-size: 32px;
+-  color: rgba(255,255,255,0.18); line-height: 1;
+-}
+-.card-front-en {
+-  font-family: var(--sans); font-size: 9px;
+-  letter-spacing: 0.22em; color: rgba(255,255,255,0.5);
+-  margin-bottom: 5px; text-transform: uppercase;
+-  position: relative; z-index: 1;
+-}
+-.card-front-zh {
+-  font-family: var(--hand); font-size: 26px;
+-  font-weight: 600; color: #fff; line-height: 1.1;
+-  position: relative; z-index: 1;
+-  text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+-}
+-.card-front-hint {
+-  position: absolute; bottom: 14px; right: 14px;
+-  font-family: var(--hand); font-size: 11px;
+-  color: rgba(255,255,255,0.35); z-index: 1;
+-}
+-
+-/* 翻转后显示 ✓ */
+-.card.seen .card-front .card-front-num {
+-  color: rgba(255,255,255,0.5);
+-}
+-.card.seen .card-front-hint { content: '✓ 已看'; }
+-
+-/* 卡片背面 — 笔记内页 */
+-.card-back {
+-  background: #fffef6;
+-  border: 1.5px solid #e0d8c0;
+-  transform: rotateY(180deg);
+-  justify-content: flex-start; padding: 16px 16px 14px;
+-  box-shadow: inset 0 0 0 1px rgba(255,255,240,0.6);
+-}
+-/* 内页横线 */
+-.card-back::before {
+-  content: '';
+-  position: absolute; inset: 40px 0 0;
+-  background: repeating-linear-gradient(
+-    to bottom,
+-    transparent 0px, transparent 22px,
+-    rgba(180,160,120,0.25) 22px, rgba(180,160,120,0.25) 23px
+-  );
+-  pointer-events: none;
+-}
+-/* 内页左边距红线 */
+-.card-back::after {
+-  content: '';
+-  position: absolute; top: 0; bottom: 0; left: 28px;
+-  width: 1px; background: rgba(200,100,80,0.3);
+-  pointer-events: none;
+-}
+-.card-back-title {
+-  font-family: var(--hand); font-size: 15px;
+-  color: var(--kraft-d); margin-bottom: 10px;
+-  letter-spacing: 0.02em; position: relative; z-index: 1;
+-  padding-left: 6px;
+-}
+-.card-back-body {
+-  font-family: var(--sans); font-size: 11px;
+-  line-height: 1.65; color: var(--brown-m);
+-  position: relative; z-index: 1; padding-left: 6px;
+-}
+-.card-back-body strong {
+-  display: block; font-weight: 700;
+-  color: var(--brown); margin-bottom: 1px; font-size: 11px;
+-}
+-.card-back-body span {
+-  display: block; margin-bottom: 7px;
+-  font-size: 10.5px; color: var(--brown-l);
+-}
+-
+-/* 已看标记 */
+-.card.seen .card-front::before {
+-  background: rgba(0,0,0,0.08);
+-}
+-.card.seen::after {
+-  content: '✓';
+-  position: absolute; top: 10px; right: 12px;
+-  font-family: var(--hand); font-size: 18px;
+-  color: rgba(255,255,255,0.7); z-index: 10;
+-  pointer-events: none;
+-}
++/* ── Interactive Search Layout ── */
++.search-layout {
++  display: flex;
++  width: 100%;
++  max-width: 1000px;
++  gap: 40px;
++  align-items: flex-start;
++  margin-bottom: 52px;
++}
++
++.search-sidebar {
++  width: 300px;
++  flex-shrink: 0;
++}
++
++.search-input-wrap {
++  position: relative;
++  margin-bottom: 20px;
++}
++
++.search-input {
++  width: 100%;
++  padding: 14px 20px 14px 45px;
++  font-family: var(--sans);
++  font-size: 14px;
++  border: 2px solid var(--kraft);
++  border-radius: 30px;
++  background: #fffef6;
++  color: var(--brown);
++  box-shadow: 0 4px 12px rgba(80,50,20,0.05), inset 0 2px 4px rgba(80,50,20,0.02);
++  outline: none;
++  transition: all 0.3s;
++}
++
++.search-input:focus {
++  border-color: var(--blush);
++  box-shadow: 0 6px 16px rgba(212,133,122,0.15), inset 0 2px 4px rgba(80,50,20,0.02);
++}
++
++.search-icon {
++  position: absolute;
++  left: 18px;
++  top: 50%;
++  transform: translateY(-50%);
++  font-size: 16px;
++  color: var(--kraft-d);
++}
++
++.search-dropdown {
++  background: #fffef6;
++  border: 1px solid var(--line);
++  border-radius: 12px;
++  overflow: hidden;
++  box-shadow: 0 8px 24px rgba(80,50,20,0.08);
++}
++
++.search-option {
++  padding: 14px 20px;
++  font-family: var(--sans);
++  font-size: 14px;
++  color: var(--brown-m);
++  cursor: pointer;
++  transition: all 0.2s;
++  border-bottom: 1px solid rgba(221,208,190,0.3);
++  display: flex;
++  align-items: center;
++  gap: 12px;
++}
++
++.search-option:last-child {
++  border-bottom: none;
++}
++
++.search-option:hover {
++  background: rgba(200,168,120,0.08);
++  color: var(--brown);
++}
++
++.search-option.active {
++  background: var(--blush-l);
++  color: var(--brown);
++  font-weight: 600;
++  border-left: 4px solid var(--blush);
++}
++
++.search-option-icon {
++  font-size: 18px;
++}
++
++.search-content-area {
++  flex: 1;
++  position: relative;
++  perspective: 1200px;
++  min-height: 400px;
++}
++
++/* 3D 动态书本容器 */
++.info-book {
++  position: absolute;
++  inset: 0;
++  transform-style: preserve-3d;
++  transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
++  opacity: 0;
++  pointer-events: none;
++  transform: rotateY(90deg) scale(0.8);
++}
++
++.info-book.active {
++  opacity: 1;
++  pointer-events: auto;
++  transform: rotateY(0deg) scale(1);
++}
++
++.info-book.closing {
++  opacity: 0;
++  transform: rotateY(-90deg) scale(0.8);
++}
++
++.info-book-page {
++  position: absolute;
++  width: 100%;
++  height: 100%;
++  background: #fffef6;
++  border-radius: 4px 12px 12px 4px;
++  box-shadow: 
++    10px 10px 20px rgba(80,50,20,0.1),
++    -2px 0 5px rgba(0,0,0,0.05),
++    inset 30px 0 30px rgba(200,168,120,0.05);
++  padding: 40px 40px 40px 60px;
++  border: 1px solid var(--line);
++  overflow: hidden;
++}
++
++/* 书脊阴影效果 */
++.info-book-page::before {
++  content: '';
++  position: absolute;
++  top: 0; bottom: 0; left: 0;
++  width: 40px;
++  background: linear-gradient(to right, rgba(0,0,0,0.06), transparent);
++}
++
++/* 左侧红线和横线背景 */
++.info-book-page::after {
++  content: '';
++  position: absolute;
++  inset: 0;
++  background: 
++    linear-gradient(to right, transparent 50px, rgba(200,100,80,0.3) 50px, rgba(200,100,80,0.3) 51px, transparent 51px),
++    repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, rgba(180,160,120,0.15) 31px, rgba(180,160,120,0.15) 32px);
++  background-position: 0 40px;
++  pointer-events: none;
++  z-index: 0;
++}
++
++.info-book-title {
++  font-family: var(--hand);
++  font-size: 28px;
++  color: var(--blush);
++  margin-bottom: 24px;
++  position: relative;
++  z-index: 1;
++  display: inline-block;
++}
++
++.info-book-title::after {
++  content: '';
++  position: absolute;
++  bottom: -4px; left: 0;
++  width: 100%;
++  height: 2px;
++  background: var(--blush);
++  border-radius: 2px;
++  opacity: 0.5;
++}
++
++.info-book-content {
++  font-family: var(--hand);
++  font-size: 18px;
++  color: var(--brown-m);
++  line-height: 1.8;
++  position: relative;
++  z-index: 1;
++}
++
++/* 打字效果相关类 */
++.typing-text {
++  display: inline-block;
++}
++
++.typing-cursor {
++  display: inline-block;
++  width: 2px;
++  height: 18px;
++  background: var(--brown-m);
++  margin-left: 2px;
++  vertical-align: middle;
++  animation: blink 1s infinite;
++}
++
++.typing-hidden {
++  display: none;
++}
++
++@keyframes blink {
++  0%, 100% { opacity: 1; }
++  50% { opacity: 0; }
++}
++
++.content-block {
++  margin-bottom: 20px;
++}
++
++.content-block strong {
++  display: block;
++  font-size: 20px;
++  color: var(--brown);
++  font-weight: 600;
++  margin-bottom: 4px;
++}
++
++.content-tag {
++  display: inline-block;
++  background: rgba(200,168,120,0.15);
++  padding: 2px 10px;
++  border-radius: 12px;
++  font-family: var(--sans);
++  font-size: 11px;
++  color: var(--brown);
++  margin-right: 6px;
++  margin-top: 4px;
++}
